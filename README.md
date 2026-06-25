@@ -4,7 +4,7 @@
 ·
 <a href="https://song-wensong.github.io/"><strong>Wensong Song</strong></a>
 ·
-<a href="https://z-x-yang.github.io/"><strong>Zongxing Yang</strong></a>
+<a href="https://z-x-yang.github.io/"><strong>Zongxin Yang</strong></a>
 ·
 <a href="https://scholar.google.com/citations?user=WKLRPsAAAAAJ&hl=en"><strong>Ruijie Quan</strong></a>
 ·
