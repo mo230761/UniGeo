@@ -1,4 +1,4 @@
-<h1 align="center">UniGeo</h2>
+<h1 align="center">UniGeo(ECCV'2026)</h2>
 <p align="center">
 <a href="https://openreview.net/profile?id=~Hong_Jiang4"><strong>Hong Jiang</strong></a>
 ·
