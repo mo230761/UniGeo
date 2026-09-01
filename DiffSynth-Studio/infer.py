@@ -131,6 +131,7 @@ if __name__ == '__main__':
     pipe = WanVideoPipeline.from_pretrained(
         torch_dtype=torch.bfloat16,
         device="cuda",
+        vram_limit=20,
         model_configs=[
             ModelConfig(path=os.path.join(args.wan_model_dir, "models_t5_umt5-xxl-enc-bf16.pth")),
             ModelConfig(path=os.path.join(args.wan_model_dir, "Wan2.2_VAE.pth")),
@@ -155,8 +156,14 @@ if __name__ == '__main__':
     pipe.load_lora(pipe.dit, state_dict=lora_sd, alpha=1)
     pipe.dit.load_state_dict(adapter_sd, strict=False)
 
-    pipe.to("cuda")
-    pipe.to(dtype=torch.bfloat16)
+    # The DiT/T5/VAE are loaded to CUDA but bypass vram_management on 24GB GPUs.
+    # Give each model offload/onload methods so the pipeline can swap them in/out of VRAM.
+    for name in ("dit", "text_encoder", "vae"):
+        model = getattr(pipe, name)
+        model.vram_management_enabled = True
+        model.offload = lambda m=model: (m.to("cpu"), torch.cuda.empty_cache())
+        model.onload = lambda m=model: m.to("cuda", dtype=torch.bfloat16)
+    pipe.vram_management_enabled = True
 
 
     dataset_path = args.dataset_path
